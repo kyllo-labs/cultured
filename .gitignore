@@ -1,0 +1,12 @@
+.worktrees/
+reference/*
+!reference/README.md
+.env
+.env.*
+node_modules/
+build/
+dist/
+.opencode/env-notes.md
+__pycache__/
+*.pyc
+.opencode/

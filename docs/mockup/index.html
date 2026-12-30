@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cultured — UI mockup (throwaway design artifact)</title>
+<style>
+:root{--bg:#14120e;--card:#1e1b15;--ink:#e8e3d9;--mut:#9a938a;--line:#3a352c;
+--green:#5f8f5a;--amber:#b98a3e;--grey:#6b6b66;--red:#d24b3e;--gold:#c9a24b;
+--track:#2a261e;--today:#e8e3d9}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;padding:16px}
+h1{font-size:17px;letter-spacing:.4px}
+.sub{color:var(--mut);font-size:12px;margin:2px 0 14px}
+.tabs{display:flex;gap:16px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tabs span{padding:6px 0;color:var(--mut);cursor:pointer}
+.tabs .on{color:var(--ink);border-bottom:2px solid var(--gold)}
+/* timeline grid */
+.board{position:relative}
+.row{display:flex;align-items:center;gap:10px;padding:8px 6px 8px 10px;border-left:4px solid transparent;border-radius:8px;cursor:pointer}
+.row:hover{background:var(--card)}
+.row.over{border-left-color:var(--red);background:rgba(210,75,62,.07)}
+.row.paused{opacity:.4}.row.paused .nm::after{content:" ·paused";color:var(--mut);font-size:11px}
+.lft{width:132px;min-width:132px}
+.nm{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tchip{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px;vertical-align:0}
+.emj{margin-right:7px;font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+.stg{font-size:11px;color:var(--mut)}
+.bar{position:relative;flex:1;height:26px;background:var(--track);border-radius:6px;overflow:visible}
+.seg{position:absolute;top:0;bottom:0;opacity:.85}
+.seg.p{background:var(--green)}.seg.a{background:var(--grey)}.seg.d{background:var(--amber)}.seg.r{background:var(--grey)}
+.seg:first-of-type{border-radius:6px 0 0 6px}.seg:last-of-type{border-radius:0 6px 6px 0}
+.now{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--today);opacity:.8}
+.dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--gold);border:2px solid var(--bg)}
+.dot.due{width:18px;height:18px;margin:-9px 0 0 -9px;background:var(--gold);box-shadow:0 0 0 2px var(--bg),0 0 8px rgba(201,162,75,.7)}
+.dot.od{background:var(--red);box-shadow:0 0 0 2px var(--bg),0 0 8px rgba(210,75,62,.7)}
+.dot.done{background:var(--green);opacity:.55}
+.chip{width:110px;min-width:110px;text-align:right;font-size:11.5px;color:var(--mut)}
+.chip b{color:var(--gold);font-weight:600}.chip .late{color:var(--red)}
+.axis{display:flex;margin-left:146px;margin-right:120px;color:var(--mut);font-size:10.5px;justify-content:space-between;padding:2px 0 10px}
+/* detail overlay */
+.detail{position:fixed;inset:0;background:var(--bg);z-index:9;display:none;overflow:auto;padding:18px}
+.detail.open{display:block}
+.back{color:var(--gold);font-size:13px;margin-bottom:12px;display:inline-block}
+.big{height:34px}
+.big .seg{opacity:.9}.big .lab{position:absolute;top:50%;transform:translateY(-50%);font-size:10.5px;color:#0e0d0a;padding:0 6px;font-weight:600}
+.tl{margin-top:22px;border-left:2px solid var(--line);padding-left:16px}
+.tl .it{position:relative;padding:8px 0}
+.tl .it::before{content:"";position:absolute;left:-22px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--green)}
+.tl .it.pd::before{background:var(--gold)}.tl .it.od::before{background:var(--red)}.tl .it.sk::before{background:transparent;border:2px solid var(--mut)}
+.tl .t{font-size:13.5px}.tl .m{font-size:11.5px;color:var(--mut)}
+.btn{display:inline-block;margin-top:6px;margin-right:8px;padding:5px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:12.5px}
+.btn.pri{background:var(--gold);color:#191408;border:none;font-weight:600}
+.note{font-size:11.5px;color:var(--mut);font-style:italic}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);padding:9px 18px;border-radius:20px;font-size:13px;opacity:0;transition:.3s}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:11px;margin:14px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.cardr{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;cursor:pointer}
+.cardr .d{color:var(--mut);font-size:11.5px;margin-top:2px}
+.chipbtn{display:inline-block;margin:4px 6px 4px 0;padding:6px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:12.5px}
+.chipbtn.sel{border-color:var(--gold);color:var(--gold)}
+.stp{display:inline-block;margin-left:6px;color:var(--mut)}
+.stp b{color:var(--ink);font-weight:600;padding:0 4px}
+.ing{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.ing .q{color:var(--gold)}
+.steps{margin:10px 0 0 18px;font-size:13px;color:var(--ink)}
+.steps li{margin:4px 0}
+input.num{width:64px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:4px 8px;font-size:13px}
+input.txt{width:100%;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:8px;font-size:14px;margin:8px 0}
+.h2{font-size:15px;font-weight:600;margin:14px 0 4px}
+/* mobile-first: stacked rows, full-width bar, touch-size targets */
+@media (max-width:640px){
+ body{padding:12px}
+ .axis{margin-left:0;margin-right:0;padding-bottom:8px}
+ .row{flex-wrap:wrap;padding:10px 8px 12px 12px;row-gap:2px}
+ .lft{width:auto;min-width:0;flex:1}
+ .nm{font-size:15px}
+ .chip{width:auto;min-width:0;text-align:right;font-size:12.5px}
+ .bar{order:3;flex-basis:100%;height:32px;margin-top:8px}
+ .dot{width:18px;height:18px;margin:-9px 0 0 -9px}
+ .dot::after{content:"";position:absolute;inset:-6px}
+ .dot.due{width:22px;height:22px;margin:-11px 0 0 -11px}
+ .big{height:40px}
+ .big .lab{display:none}
+ .btn{padding:7px 16px}
+}
+</style></head><body>
+<h1>Cultured <span style="color:var(--gold)">·</span> mockup</h1>
+<div class="sub">demo data (fake batches) · tap a gold/red dot = done · tap a row = detail · dark-first</div>
+<div class="tabs"><span class="on" id="tabA" onclick="tab('a')">Active 5</span><span id="tabR" onclick="tab('r')">Recipes</span><span id="tabX" onclick="tab('x')">Archive</span><span style="margin-left:auto;color:var(--gold);font-weight:600" onclick="openSheet()">+ New</span></div>
+<div id="recipes" style="display:none"></div>
+<div class="axis" id="axis"><span>-7d</span><span>today</span><span>+21d</span><span>+60d</span></div>
+<div class="board" id="board"></div>
+<div class="legend">
+<span><i style="background:var(--green)"></i>primary</span><span><i style="background:var(--grey)"></i>aging/resting</span>
+<span><i style="background:var(--amber)"></i>drying/curing</span><span><i style="background:var(--gold)"></i>due</span>
+<span><i style="background:var(--red)"></i>overdue</span><span><i style="background:var(--green);opacity:.5"></i>done</span></div>
+
+<div class="detail" id="detail"></div>
+<div class="detail" id="rdetail"></div>
+<div class="detail" id="sheet"></div>
+<div id="toast">✓ marked done — logged 18:32</div>
+
+<script>
+// Fake batches: segments are % of visible window (-7d..+60d). tasks: day offset from today.
+const TY={cid:"#b5893f",ch:"#d8b44a",mt:"#b5544a",kb:"#7fa06a",beer:"#c9973f"};
+const EM={cid:"🍎",ch:"🧀",mt:"🥩",kb:"🫙",beer:"🍺"};
+const B=[
+ {n:"Cider #4",i:"cid",s:"aging",over:true,segs:[[0,28,"p"],[28,72,"a"],[72,100,"a"]],
+  tasks:[{d:-3,t:"Rack to secondary",k:"od"},{d:24,t:"Bottle",k:""}]},
+ {n:"Camembert x4",i:"ch",s:"washed rind",segs:[[0,40,"d"],[40,70,"a"],[70,100,"a"]],
+  tasks:[{d:0,t:"Wash rind (every 2d)",k:"due"},{d:2,t:"Wash rind",k:""},{d:4,t:"Wash rind",k:""},{d:12,t:"Dry stage begins",k:""}]},
+ {n:"Brisket",i:"mt",s:"dry-curing",over:false,segs:[[0,45,"d"],[45,100,"d"]],
+  tasks:[{d:5,t:"Flip (every 3d)",k:""},{d:31,t:"Vacuum seal",k:""}]},
+ {n:"Kombucha F2",i:"kb",s:"bottle-cond",segs:[[0,55,"p"],[55,100,"a"]],
+  tasks:[{d:1,t:"Burp bottles",k:""},{d:8,t:"Refrigerate",k:""}]},
+ {n:"Helles",i:"beer",s:"lagering",paused:true,segs:[[0,35,"p"],[35,100,"a"]],
+  tasks:[{d:9,t:"Keg",k:""}]}
+];
+const bd=document.getElementById("board");
+B.forEach(b=>{
+ const r=document.createElement("div");r.className="row"+(b.over?" over":"")+(b.paused?" paused":"");
+ let prev=-99;const pos=b.tasks.map(x=>{const p=Math.max(50+x.d*0.77,prev+7);prev=p;return p});
+ const t=b.tasks.map((x,j)=>`<div class="dot ${x.k}" style="left:${pos[j]}%" title="${x.t}"></div>`).join("");
+ const next=b.tasks.filter(x=>!x.k.includes("done")).sort((a,z)=>a.d-z.d)[0];
+ const word=t0=>t0.split(" ")[0].toLowerCase();
+ const chip=next.d<0?`<span class="late">${word(next.t)} · ${-next.d}d late</span>`
+  :next.d===0?`<span class="late">${word(next.t)} · due today</span>`
+  :`<b>${word(next.t)}</b> · in ${next.d}d`;
+ r.innerHTML=`<div class="lft"><div class="nm"><span class="emj">${EM[b.i]}</span>${b.n}</div><div class="stg">${b.s}</div></div>
+ <div class="bar">${b.segs.map(s=>`<div class="seg ${s[2]}" style="left:${s[0]}%;width:${s[1]-s[0]}%"></div>`).join("")}<div class="now" style="left:50%"></div>${t}</div>
+ <div class="chip">${chip}</div>`;
+ r.querySelectorAll(".dot").forEach(d=>d.addEventListener("click",e=>{e.stopPropagation();d.classList.remove("od","due");d.classList.add("done");show("✓ marked done — logged 18:32")}));
+ r.addEventListener("click",()=>openD(b));
+ bd.appendChild(r)});
+function openD(b){const el=document.getElementById("detail");
+ const hist=[{t:"Pitched yeast / started",m:"Dec 12, 18:04",k:""},{t:"Rack to secondary",m:"missed Dec 24 — rescheduled",k:"sk"}];
+ el.innerHTML=`<span class="back" onclick="document.getElementById('detail').classList.remove('open')">← all ferments</span>
+ <h1><span class="emj" style="font-size:20px">${EM[b.i]}</span> ${b.n}</h1><div class="sub">${b.s} · started Dec 12 · program: Cider (edited)</div>
+ <div class="bar big">${b.segs.map((s,j)=>`<div class="seg ${s[2]}" style="left:${s[0]}%;width:${s[1]-s[0]}%"><span class="lab">${["primary","aging","bottle"][j]||""}</span></div>`).join("")}<div class="now" style="left:50%"></div></div>
+ <div class="tl">${b.tasks.map(x=>`<div class="it ${x.k||"pd"}"><div class="t">${x.t}</div><div class="m">${x.d<0?(-x.d)+"d overdue":x.d===0?"due today":"in "+x.d+"d"}</div><span class="btn pri">Done</span><span class="btn">Skip</span><span class="btn">Reschedule →</span></div>`).join("")}
+ ${hist.map(x=>`<div class="it ${x.k}"><div class="t">${x.t}</div><div class="m">${x.m}</div></div>`).join("")}
+ <div class="it"><div class="t note">"tastes sharp, will rack early"</div><div class="m">note · Dec 20</div></div></div>`;
+ el.classList.add("open")}
+function show(t){const x=document.getElementById("toast");x.textContent=t;x.style.opacity=1;setTimeout(()=>x.style.opacity=0,1600)}
+if(location.search.includes("open=1"))openD(B[0]);
+// ---- recipes tab + new-batch sheet (R6) ----
+const REC={n:"Ginger Cider v3",i:"cid",base:5,ing:[["Apple juice",10,"L"],["Ginger",120,"g"],["Priming sugar",350,"g"],["Yeast",5,"g"]],
+ steps:["Pitch yeast at 18 °C","Primary 14 d — rack when gravity ~1.010","Age 60 d","Bottle with priming sugar; condition 10 d"],prog:"Cider (edited)",batches:["Cider #2","Cider #3","Cider #4"]};
+const TPLS=[["🍎","Cider (edited)",[[14,"p"],[46,"a"],[14,"a"]],REC.n],["🧀","Washed rind",[[30,"d"],[7,"a"]],null],["🥩","Meat cure",[[25,"d"],[14,"d"]],null],["🫙","Kombucha F2",[[7,"p"],[3,"a"]],null],["🍺","Helles",[[14,"p"],[21,"a"]],null]];
+let RSIZE=5,selTpl=0;
+function tab(t){document.getElementById("board").style.display=t=="a"?"":"none";
+ document.getElementById("recipes").style.display=t=="r"?"":"none";
+ document.getElementById("axis").style.display=t=="a"?"":"none";
+ ["tabA","tabR","tabX"].forEach((x,j)=>document.getElementById(x).className=j==t? "on":"");
+ document.querySelector(".legend").style.display=t=="a"?"":"none";
+ if(t=="r")renderRec()}
+function renderRec(){document.getElementById("recipes").innerHTML=
+ `<div class="cardr" onclick="openR()"><div class="t">${EM[REC.i]} ${REC.n}</div><div class="d">recipe · program: ${REC.prog} · 3 batches made</div></div>
+ <div class="sub" style="margin-top:14px">Tapping a recipe starts a new batch from it — and saving a batch's schedule adds it here automatically.</div>`}
+function openR(){const el=document.getElementById("rdetail");
+ el.innerHTML=`<span class="back" onclick="document.getElementById('rdetail').classList.remove('open')">← recipes</span>
+ <h1>${EM[REC.i]} ${REC.n}</h1><div class="sub">program: ${REC.prog} · from ${REC.batches.join(", ")}</div>
+ <div class="h2">Batch size <input class="num" type="number" value="${RSIZE}" onchange="RSIZE=+this.value||5;openR()"> L</div>
+ ${REC.ing.map(x=>`<div class="ing"><span>${x[0]}</span><span class="q">${(x[1]*RSIZE/REC.base).toFixed(x[1]*RSIZE/REC.base<10?1:0)} ${x[2]}</span></div>`).join("")}
+ <div class="h2">Steps</div><ol class="steps">${REC.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
+ <div style="margin-top:16px"><span class="btn pri" onclick="openSheet(0)">Start batch from recipe</span></div>`;
+ el.classList.add("open")}
+function openSheet(pre){selTpl=pre??0;const el=document.getElementById("sheet");
+ const T=TPLS[selTpl];
+ el.innerHTML=`<span class="back" onclick="document.getElementById('sheet').classList.remove('open')">← cancel</span>
+ <h1>New ferment</h1><div class="sub">pick a template — tweak if you like — start. Saving also saves this schedule as a template.</div>
+ <div class="h2">Template</div>${TPLS.map((t,j)=>`<span class="chipbtn ${j==selTpl?"sel":""}" onclick="selTpl=${j};openSheet(${j})">${t[0]} ${t[1]}</span>`).join("")}
+ <div class="h2">Schedule</div>
+ <div class="bar big" style="margin:6px 0 10px">${(()=>{const s=T[2].reduce((a,x)=>a+x[0],0);let acc=0;return T[2].map(x=>{const l=acc/s*100;acc+=x[0];return `<div class="seg ${x[1]}" style="left:${l}%;width:${x[0]/s*100}%"></div>`}).join("")})()}<div class="now" style="left:0"></div></div>
+ <div>${T[2].map((x,j)=>`<span class="chipbtn"><span class="stp">${["primary","aging","bottle","dry","age"][j]||"stage"} <b onclick="tweak(${j},-1)">−</b>${x[0]}d<b onclick="tweak(${j},1)">+</b></span></span>`).join("")}</div>
+ <div class="h2">Name</div><input class="txt" value="Cider #5">
+ ${T[3]?`<div class="h2">Recipe</div><span class="chipbtn sel">${EM.cid} ${T[3]}</span><span class="chipbtn">none</span>`:""}
+ <div style="margin-top:18px"><span class="btn pri" style="padding:10px 26px" onclick="startBatch()">Start</span></div>`;
+ el.classList.add("open")}
+function tweak(j,d){TPLS[selTpl][2][j][0]=Math.max(1,TPLS[selTpl][2][j][0]+d);openSheet(selTpl)}
+function startBatch(){document.getElementById("sheet").classList.remove("open");show("✓ Cider #5 started — schedule saved as template")}
+if(location.search.includes("sheet=1"))openSheet(0);
+if(location.search.includes("tab=r"))tab("r");
+</script></body></html>

@@ -1,0 +1,134 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #12100e;
+  color: #e8e4df;
+}
+
+.app {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 3rem;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header h1 {
+  font-size: 1.25rem;
+  margin: 0.5rem 0;
+}
+
+button {
+  background: #2a2622;
+  color: inherit;
+  border: 1px solid #453f38;
+  border-radius: 10px;
+  min-width: 44px;
+  min-height: 36px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.new-batch {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.new-batch input,
+.new-batch select {
+  flex: 1;
+  min-width: 0;
+  background: #1c1917;
+  color: inherit;
+  border: 1px solid #453f38;
+  border-radius: 10px;
+  padding: 0.5rem 0.6rem;
+  font-size: 1rem;
+}
+
+.tasks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tasks li {
+  background: #1c1917;
+  border: 1px solid #35302a;
+  border-radius: 12px;
+  padding: 0.6rem 0.75rem;
+}
+
+.tasks li.overdue {
+  border-left: 4px solid #ef4444;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.action {
+  font-weight: 600;
+}
+
+.due {
+  color: #a8a096;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.meta {
+  margin-top: 0.35rem;
+}
+
+.batch {
+  color: #a8a096;
+  font-size: 0.85rem;
+}
+
+.btns {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.error {
+  color: #f87171;
+}
+
+.settings {
+  margin-top: 1.5rem;
+  color: #a8a096;
+  font-size: 0.85rem;
+}
+
+.settings input {
+  margin-top: 0.4rem;
+  width: 100%;
+  background: #1c1917;
+  color: inherit;
+  border: 1px solid #453f38;
+  border-radius: 10px;
+  padding: 0.5rem 0.6rem;
+  font-size: 1rem;
+}
+
+.empty {
+  color: #a8a096;
+  text-align: center;
+  margin-top: 3rem;
+}
